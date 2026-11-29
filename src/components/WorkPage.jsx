@@ -43,7 +43,7 @@ const portfolio = [
           "/work/web-design/project-01/1.png",
           "/work/web-design/project-01/2.png",
           "/work/web-design/project-01/Syne BOLD (2).png",
-          "/work/web-design/project-01/COLORPALETTE.png",
+          "/work/web-design/project-01/COLORPALETTE-optimized.webp",
           "/work/web-design/project-01/Minimalist Masaüstünde Dijital Tasarım.png",
         ],
         videos: [

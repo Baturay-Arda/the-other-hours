@@ -1,27 +1,31 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/global.css";
-import WorkPage from "./components/WorkPage";
+
+const WorkPage = lazy(() => import("./components/WorkPage"));
 
 function App() {
   const [activePage, setActivePage] = useState("home");
+  const [hasVisitedWork, setHasVisitedWork] = useState(false);
     useEffect(() => {
-    if (activePage === "work") {
-      const workPage = document.querySelector(".work-page-content");
+      if (activePage === "work") {
+        setHasVisitedWork(true);
 
-      if (workPage) {
-        workPage.scrollTop = 0;
+        const workPage = document.querySelector(".work-page-content");
+
+        if (workPage) {
+          workPage.scrollTop = 0;
+        }
       }
-    }
 
-    if (activePage === "about") {
-      const aboutPage = document.querySelector(".about-scroll");
+      if (activePage === "about") {
+        const aboutPage = document.querySelector(".about-scroll");
 
-      if (aboutPage) {
-        aboutPage.scrollTop = 0;
+        if (aboutPage) {
+          aboutPage.scrollTop = 0;
+        }
       }
-    }
-  }, [activePage]);
+    }, [activePage]);
   const [language, setLanguage] = useState("EN");
   const [showCV, setShowCV] = useState(false);
   const [spotifyActive, setSpotifyActive] = useState(false);
@@ -246,11 +250,15 @@ function App() {
 
           {/* MY WORK */}
           <section className="page work-page">
-            <WorkPage
-              language={language}
-              setActivePage={setActivePage}
-              isActive={activePage === "work"}
-            />
+            {hasVisitedWork && (
+              <Suspense fallback={null}>
+                <WorkPage
+                  language={language}
+                  setActivePage={setActivePage}
+                  isActive={activePage === "work"}
+                />
+              </Suspense>
+            )}
           </section>
 
           {/* HOME */}

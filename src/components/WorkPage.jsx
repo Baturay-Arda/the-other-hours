@@ -128,11 +128,11 @@ const portfolio = [
         year: "2026",
         tools: "Graphic Design · Branding - Canva - Illustrator - Photoshop",
         images: [
-          "/work/graphic-design/project-01/Paragraf metniniz.png",
-          "/work/graphic-design/project-01/MENU.png",
+          "/work/graphic-design/project-01/Paragraf metniniz-optimized.webp",
+          "/work/graphic-design/project-01/MENU-optimized.webp",
           "/work/graphic-design/project-01/COLOR.png",
           "/work/graphic-design/project-01/COLOR (3).png",
-          "/work/graphic-design/project-01/COLOR (2).png",
+          "/work/graphic-design/project-01/COLOR (2)-optimized.webp"
         ],
         imageDescriptions: [
         {

@@ -386,14 +386,9 @@ function getImageDescription(project, index) {
     const scene = carouselRefs.current[categoryId];
     if (!scene) return;
 
-    const category = portfolio.find(
-      (item) => item.id === categoryId
-    );
-
-    if (!category) return;
-
-    const images = getCategoryImages(category).slice(0, 8);
-    const count = images.length;
+    
+    const cards = scene.querySelectorAll(".work-carousel-card");
+    const count = cards.length;
 
     if (!count) return;
 
@@ -406,7 +401,6 @@ function getImageDescription(project, index) {
         (2 * Math.sin(Math.PI / Math.max(count, 2)))
     );
 
-    const cards = scene.querySelectorAll(".work-carousel-card");
 
     cards.forEach((card, index) => {
       const angle =

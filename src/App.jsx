@@ -177,12 +177,12 @@ function App() {
     {
       nameEN: "Bilgeİş — Object-Oriented Programming (OOP)",
       nameTR: "Bilgeİş — Nesne Yönelimli Programlama (OOP)",
-      image: "/NYP-sertifika.png",
+      image: "/NYP-sertifika-optimized.webp",
     },
     {
       nameEN: "Bilgeİş — Python Programming 1",
       nameTR: "Bilgeİş — Python Programlama 1",
-      image: "/python-sertifika.png",
+      image: "/python-sertifika-optimized.webp",
     },
     {
       nameEN: "BTK Akademi — Django",

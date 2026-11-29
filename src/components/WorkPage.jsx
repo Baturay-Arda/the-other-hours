@@ -54,7 +54,7 @@ const portfolio = [
                 src: "/work/web-design/project-01/the-other-hours-clean-website.mp4",
             },
             {
-                src: "/work/web-design/project-01/6_transition_clips_cropped.mp4",
+                src: "/work/web-design/project-01/6_transition_clips_cropped-optimized.mp4",
             },
         ],
         imageDescriptions: [
@@ -431,17 +431,8 @@ function getImageDescription(project, index) {
         const normalizedAngle =
           ((angle % 360) + 540) % 360 - 180;
 
-        const rect = card.getBoundingClientRect();
-
-        const isInViewport =
-          rect.bottom > 0 &&
-          rect.top < window.innerHeight &&
-          rect.right > 0 &&
-          rect.left < window.innerWidth;
-
         const shouldPlay =
-          Math.abs(normalizedAngle) < 55 &&
-          isInViewport &&
+          Math.abs(normalizedAngle) < 20 &&
           document.visibilityState === "visible" &&
           stage === "main" &&
           isActive;

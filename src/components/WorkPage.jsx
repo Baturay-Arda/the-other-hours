@@ -15,10 +15,10 @@ const portfolio = [
         year: "2026",
         tools: "React.js · JavaScript · CSS3 - Motion - Responsive Web Design",
         images: [
-          "/work/web-development/project-01/Ekran görüntüsü 2026-11-26 055049.png",
+          "/work/web-development/project-01/Ekran görüntüsü 2026-11-26 055049-optimized.webp",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052144-optimized.webp",
-          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052204.png",
-          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052221.png",
+          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052204-optimized.webp",
+          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052221-optimized.webp",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052236.png",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052253.png",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-26 055216-optimized.webp",

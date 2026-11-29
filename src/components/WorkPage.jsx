@@ -19,8 +19,8 @@ const portfolio = [
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052144-optimized.webp",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052204-optimized.webp",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052221-optimized.webp",
-          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052236.png",
-          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052253.png",
+          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052236-optimized.webp",
+          "/work/web-development/project-01/Ekran görüntüsü 2026-11-25 052253-optimized.webp",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-26 055216-optimized.webp",
           "/work/web-development/project-01/Ekran görüntüsü 2026-11-26 055336-optimized.webp",
           
@@ -41,7 +41,7 @@ const portfolio = [
         tools: "UI Design - Motion - Vite - Figma - JavaScript/JSX - CSS - Illustrator - After Effects",
         images: [
           "/work/web-design/project-01/1-optimized.webp",
-          "/work/web-design/project-01/2.png",
+          "/work/web-design/project-01/2-optimized.webp",
           "/work/web-design/project-01/Syne BOLD (2)-optimized.webp",
           "/work/web-design/project-01/COLORPALETTE-optimized.webp",
           "/work/web-design/project-01/Minimalist Masaüstünde Dijital Tasarım-optimized.webp",

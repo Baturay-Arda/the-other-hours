@@ -187,7 +187,7 @@ function App() {
     {
       nameEN: "BTK Akademi — Django",
       nameTR: "BTK Akademi — Django",
-      image: "/django-sertifika.jpg",
+      image: "/django-sertifika-optimized.webp",
     },
   ];
 

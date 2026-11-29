@@ -48,7 +48,7 @@ const portfolio = [
         ],
         videos: [
             {
-                src: "/work/web-design/project-01/home-background-fixed-no-white-start.mp4",
+                src: "/home-background-fixed-no-white-start.mp4",
             },
             {
                 src: "/work/web-design/project-01/the-other-hours-clean-website.mp4",

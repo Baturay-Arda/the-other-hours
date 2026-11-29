@@ -40,11 +40,11 @@ const portfolio = [
         year: "2026",
         tools: "UI Design - Motion - Vite - Figma - JavaScript/JSX - CSS - Illustrator - After Effects",
         images: [
-          "/work/web-design/project-01/1.png",
+          "/work/web-design/project-01/1-optimized.webp",
           "/work/web-design/project-01/2.png",
           "/work/web-design/project-01/Syne BOLD (2)-optimized.webp",
           "/work/web-design/project-01/COLORPALETTE-optimized.webp",
-          "/work/web-design/project-01/Minimalist Masaüstünde Dijital Tasarım.png",
+          "/work/web-design/project-01/Minimalist Masaüstünde Dijital Tasarım-optimized.webp",
         ],
         videos: [
             {
@@ -130,7 +130,7 @@ const portfolio = [
         images: [
           "/work/graphic-design/project-01/Paragraf metniniz-optimized.webp",
           "/work/graphic-design/project-01/MENU-optimized.webp",
-          "/work/graphic-design/project-01/COLOR.png",
+          "/work/graphic-design/project-01/COLOR-optimized.webp",
           "/work/graphic-design/project-01/COLOR (3)-optimized.webp",
           "/work/graphic-design/project-01/COLOR (2)-optimized.webp"
         ],

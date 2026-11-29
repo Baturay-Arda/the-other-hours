@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import "../styles/work.css";
 
@@ -186,6 +186,11 @@ function WorkPage({ language, setActivePage, isActive }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const [stage, setStage] = useState("main");
   const [activeImage, setActiveImage] = useState(0);
+  const selectedProjectMedia = useMemo(() => {
+    return selectedProject
+      ? getProjectMedia(selectedProject)
+      : [];
+  }, [selectedProject]);
   const [zoom, setZoom] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
@@ -896,7 +901,7 @@ function getImageDescription(project, index) {
     {/* PROJECT IMAGES */}
     <div className="work-preview-grid">
 
-      {getProjectMedia(selectedProject).map((media, index) => (
+      {selectedProjectMedia.map((media, index) => (
         <motion.div
           className="work-preview-image"
           key={media.id}
@@ -982,11 +987,11 @@ function getImageDescription(project, index) {
                         zoom ? "is-zoomed" : ""
                     }`}
                     >
-                    {getProjectMedia(selectedProject)[activeImage].type === "video" ? (
+                    {selectedProjectMedia[activeImage].type === "video" ? (
                         <video
-                        key={getProjectMedia(selectedProject)[activeImage].src}
-                        src={getProjectMedia(selectedProject)[activeImage].src}
-                        poster={getProjectMedia(selectedProject)[activeImage].poster}
+                        key={selectedProjectMedia[activeImage].src}
+                        src={selectedProjectMedia[activeImage].src}
+                        poster={selectedProjectMedia[activeImage].poster}
                         controls
                         autoPlay
                         playsInline
@@ -994,7 +999,7 @@ function getImageDescription(project, index) {
                     ) : (
                         <>
                         <img
-                            src={getProjectMedia(selectedProject)[activeImage].src}
+                            src={selectedProjectMedia[activeImage].src}
                             alt={selectedProject.title}
                             onClick={() => setZoom(!zoom)}
                             draggable="false"
@@ -1031,8 +1036,8 @@ function getImageDescription(project, index) {
                       <button
                         onClick={() =>
                           setActiveImage((previous) =>
-                            (previous - 1 + getProjectMedia(selectedProject).length) %
-                            getProjectMedia(selectedProject).length
+                            (previous - 1 + selectedProjectMedia.length) %
+                            selectedProjectMedia.length
                           )
                         }
                       >
@@ -1041,13 +1046,13 @@ function getImageDescription(project, index) {
 
                       <span>
                         {String(activeImage + 1).padStart(2, "0")} /{" "}
-                        {String(getProjectMedia(selectedProject).length).padStart(2, "0")}
+                        {String(selectedProjectMedia.length).padStart(2, "0")}
                       </span>
 
                       <button
                         onClick={() =>
                           setActiveImage((previous) =>
-                            (previous + 1) % getProjectMedia(selectedProject).length
+                            (previous + 1) % selectedProjectMedia.length
                           )
                         }
                       >

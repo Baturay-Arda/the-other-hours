@@ -181,7 +181,8 @@ function getProjectMedia(project) {
 
 function WorkPage({ language, setActivePage, isActive }) {
   const isEN = language === "EN";
-  const [rotation, setRotation] = useState({});
+  const rotationRef = useRef({});
+  const carouselRefs = useRef({});
   const [selectedProject, setSelectedProject] = useState(null);
   const [stage, setStage] = useState("main");
   const [activeImage, setActiveImage] = useState(0);
@@ -362,54 +363,101 @@ function getImageDescription(project, index) {
   );
 }
 
-  // Every project image becomes an independent carousel card.
   
-    function getCategoryImages(category) {
-        return category.projects.flatMap((project) =>
-            getProjectMedia(project).map((media, mediaIndex) => ({
-            ...media,
-            mediaIndex,
-            project,
-            }))
-        );
-    }
+  // Every project image becomes an independent carousel card.
 
+  function getCategoryImages(category) {
+    return category.projects.flatMap((project) =>
+      getProjectMedia(project).map((media, mediaIndex) => ({
+        ...media,
+        mediaIndex,
+        project,
+      }))
+    );
+  }
 
- useEffect(() => {
-  if (stage !== "main" || !isActive) return;
+  // Update carousel positions without triggering React renders.
+  function updateCarouselRotation(categoryId, amount) {
+    const nextRotation =
+      (rotationRef.current[categoryId] || 0) + amount;
 
-  let animationFrame;
-  let previousTime = null;
+    rotationRef.current[categoryId] = nextRotation;
 
-  // Bir tam tur = 100 saniye
-  const rotationSpeed = 360 / 100000;
+    const scene = carouselRefs.current[categoryId];
+    if (!scene) return;
 
-  const animate = (currentTime) => {
-    if (previousTime !== null) {
-      const deltaTime = currentTime - previousTime;
+    const category = portfolio.find(
+      (item) => item.id === categoryId
+    );
 
-      setRotation((prev) => {
-        const next = { ...prev };
+    if (!category) return;
+
+    const images = getCategoryImages(category).slice(0, 8);
+    const count = images.length;
+
+    if (!count) return;
+
+    const step = 360 / count;
+    const middle = (count - 1) / 2;
+
+    const radius = Math.max(
+      320,
+      (250 * 0.88) /
+        (2 * Math.sin(Math.PI / Math.max(count, 2)))
+    );
+
+    const cards = scene.querySelectorAll(".work-carousel-card");
+
+    cards.forEach((card, index) => {
+      const angle =
+        (index - middle) * step + nextRotation;
+
+      const radians = angle * Math.PI / 180;
+      const depthOrder = Math.cos(radians);
+
+      card.style.transform = `
+        translate(-50%, -50%)
+        rotateY(${angle}deg)
+        translateZ(${radius}px)
+      `;
+
+      card.style.zIndex = Math.round(
+        100 + depthOrder * 50
+      );
+    });
+  }
+
+  // Automatic carousel animation.
+  useEffect(() => {
+    if (stage !== "main" || !isActive) return;
+
+    let animationFrame;
+    let previousTime = null;
+
+    const rotationSpeed = 360 / 100000;
+
+    const animate = (currentTime) => {
+      if (previousTime !== null) {
+        const deltaTime = currentTime - previousTime;
 
         portfolio.forEach((category) => {
-          next[category.id] =
-            (prev[category.id] || 0) + rotationSpeed * deltaTime;
+          updateCarouselRotation(
+            category.id,
+            rotationSpeed * deltaTime
+          );
         });
+      }
 
-        return next;
-      });
-    }
+      previousTime = currentTime;
+      animationFrame = requestAnimationFrame(animate);
+    };
 
-    previousTime = currentTime;
     animationFrame = requestAnimationFrame(animate);
-  };
 
-  animationFrame = requestAnimationFrame(animate);
-
-  return () => {
-    cancelAnimationFrame(animationFrame);
-  };
-}, [stage, isActive]);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [stage, isActive]);
 
 
   // Keyboard support.
@@ -432,11 +480,10 @@ function getImageDescription(project, index) {
   }, [stage, zoom]);
 
   function moveCarousel(categoryId, direction, count) {
-    setRotation((previous) => ({
-      ...previous,
-      [categoryId]:
-        (previous[categoryId] || 0) + direction * (360 / count),
-    }));
+    updateCarouselRotation(
+      categoryId,
+      direction * (360 / count)
+    );
   }
 
   function startDrag(event) {
@@ -458,11 +505,7 @@ function getImageDescription(project, index) {
       dragRef.current.moved = true;
     }
 
-    setRotation((previous) => ({
-      ...previous,
-      [categoryId]:
-        (previous[categoryId] || 0) + difference * 0.45,
-    }));
+    updateCarouselRotation(categoryId, difference * 0.45);
 
     dragRef.current.startX = event.clientX;
   }
@@ -548,7 +591,6 @@ function getImageDescription(project, index) {
                 const count = images.length;
                 const totalItems = allImages.length;
                 const totalProjects = category.projects.length;
-                const currentRotation = rotation[category.id] || 0;
 
             return (
               <section className="work-category" key={category.id}>
@@ -568,6 +610,7 @@ function getImageDescription(project, index) {
                   </span>
                 </div>
 
+                
                 <div className="work-carousel-area">
 
                   <button
@@ -587,21 +630,33 @@ function getImageDescription(project, index) {
                     onLostPointerCapture={endDrag}
                   >
 
-                    <div className="work-carousel-scene">
+                    <div
+                      className="work-carousel-scene"
+                      ref={(element) => {
+                        if (element) {
+                          carouselRefs.current[category.id] = element;
+                        } else {
+                          delete carouselRefs.current[category.id];
+                        }
+                      }}
+                    >
 
                       {images.map((item, index) => {
                         const projectText = getProjectText(item.project);
                         const step = 360 / count;
                         const middle = (count - 1) / 2;
 
-                        // Fotoğrafların çember üzerindeki yarıçapı
                         const radius = Math.max(
-                        320,
-                        (250 * 0.88) / (2 * Math.sin(Math.PI / Math.max(count, 2)))
+                          320,
+                          (250 * 0.88) /
+                            (2 * Math.sin(Math.PI / Math.max(count, 2)))
                         );
 
-                        // Her fotoğrafın çemberdeki açısı
-                        const angle = (index - middle) * step + currentRotation;
+                        const currentRotation =
+                          rotationRef.current[category.id] || 0;
+
+                        const angle =
+                          (index - middle) * step + currentRotation;
 
                         const radians = angle * Math.PI / 180;
                         const depthOrder = Math.cos(radians);
@@ -611,40 +666,41 @@ function getImageDescription(project, index) {
                             className="work-carousel-card"
                             key={item.id}
                             style={{
-                                transform: `
-                                    translate(-50%, -50%)
-                                    rotateY(${angle}deg)
-                                    translateZ(${radius}px)
-                                `,
-                                zIndex: Math.round(100 + depthOrder * 50),
-                                }}
+                              transform: `
+                                translate(-50%, -50%)
+                                rotateY(${angle}deg)
+                                translateZ(${radius}px)
+                              `,
+                              zIndex: Math.round(100 + depthOrder * 50),
+                            }}
                             onClick={() => openProject(category)}
                           >
 
                             <div className="work-card-image">
-                                                             
-                                {item.type === "video" ? (
+
+                              {item.type === "video" ? (
                                 <video
-                                    src={item.src}
-                                    poster={item.poster}
-                                    muted
-                                    autoPlay
-                                    loop
-                                    playsInline
-                                    preload="metadata"
+                                  src={item.src}
+                                  poster={item.poster}
+                                  muted
+                                  autoPlay
+                                  loop
+                                  playsInline
+                                  preload="metadata"
                                 />
-                                ) : (
+                              ) : (
                                 <img
-                                    src={item.src}
-                                    alt={`${projectText.title} ${item.mediaIndex + 1}`}
-                                    draggable="false"
+                                  src={item.src}
+                                  alt={`${projectText.title} ${item.mediaIndex + 1}`}
+                                  draggable="false"
                                 />
-                                )}
+                              )}
 
                               <div className="work-card-overlay">
                                 <span>{projectText.title}</span>
                                 <span>↗</span>
                               </div>
+
                             </div>
 
                           </motion.div>
@@ -663,6 +719,7 @@ function getImageDescription(project, index) {
                   </button>
 
                 </div>
+
 
                 <div className="work-carousel-footer">
                   <span>{labels.drag}</span>

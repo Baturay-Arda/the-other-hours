@@ -312,7 +312,12 @@ function App() {
 
                 <div className="about-visual">
                   <div className="visual-circle">
-                    <img src="/cv.jpg" alt="Profile" />
+                    <img
+                      src="/cv.jpg"
+                      alt="Profile"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 </div>
               </div>
@@ -450,7 +455,12 @@ function App() {
 
           <div className="cv-hero-visual">
             <div className="cv-photo">
-              <img src="/cv.jpg"/>
+              <img
+                src="/cv.jpg"
+                alt="Profile"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
 
@@ -711,7 +721,11 @@ function App() {
 
               <motion.img
                 src={selectedCertificate.image}
-                alt={selectedCertificate.name}
+                alt={language === "EN"
+                  ? selectedCertificate.nameEN
+                  : selectedCertificate.nameTR}
+                loading="lazy"
+                decoding="async"
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.15 }}

@@ -107,7 +107,7 @@ const portfolio = [
         tools: "Photoshop · Illustrator - Canva - Branding - QR Code Integration",
         images: [
           "/work/graphic-design/project-01/yeni-optimized.webp",
-          "/work/graphic-design/project-01/2.png",
+          "/work/graphic-design/project-01/2-optimized.webp",
         ],
       },
       {
@@ -117,8 +117,8 @@ const portfolio = [
         year: "2026",
         tools: "Graphic Design · Branding - Canva - Illustrator",
         images: [
-          "/work/graphic-design/project-01/1.jpg",
-          "/work/graphic-design/project-01/36.jpg",
+          "/work/graphic-design/project-01/1-optimized.webp",
+          "/work/graphic-design/project-01/36-optimized.webp",
         ],
       },
       {

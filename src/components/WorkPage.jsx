@@ -424,9 +424,40 @@ function getImageDescription(project, index) {
       card.style.zIndex = Math.round(
         100 + depthOrder * 50
       );
+
+
+      const video = card.querySelector("video");
+
+      if (video) {
+        const normalizedAngle =
+          ((angle % 360) + 540) % 360 - 180;
+
+        const rect = card.getBoundingClientRect();
+
+        const isInViewport =
+          rect.bottom > 0 &&
+          rect.top < window.innerHeight &&
+          rect.right > 0 &&
+          rect.left < window.innerWidth;
+
+        const shouldPlay =
+          Math.abs(normalizedAngle) < 55 &&
+          isInViewport &&
+          document.visibilityState === "visible" &&
+          stage === "main" &&
+          isActive;
+
+        if (shouldPlay && video.paused) {
+          video.play().catch(() => {});
+        } else if (!shouldPlay && !video.paused) {
+          video.pause();
+        }
+      }
+
     });
   }
 
+  
   // Automatic carousel animation.
   useEffect(() => {
     if (stage !== "main" || !isActive) return;
@@ -456,8 +487,56 @@ function getImageDescription(project, index) {
 
     return () => {
       cancelAnimationFrame(animationFrame);
+
+      Object.values(carouselRefs.current).forEach((scene) => {
+        scene.querySelectorAll("video").forEach((video) => {
+          video.pause();
+        });
+      });
     };
   }, [stage, isActive]);
+
+
+
+
+  // Play preview videos only when they are visible.
+  useEffect(() => {
+    if (stage !== "preview") return;
+
+    const videos = document.querySelectorAll(
+      ".work-preview-grid video"
+    );
+
+    if (!videos.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "100px",
+      }
+    );
+
+    videos.forEach((video) => observer.observe(video));
+
+    return () => {
+      observer.disconnect();
+
+      videos.forEach((video) => {
+        video.pause();
+      });
+    };
+  }, [stage, selectedProject]);
 
 
   // Keyboard support.
@@ -683,15 +762,16 @@ function getImageDescription(project, index) {
                                   src={item.src}
                                   poster={item.poster}
                                   muted
-                                  autoPlay
                                   loop
                                   playsInline
-                                  preload="metadata"
+                                  preload="none"
                                 />
                               ) : (
                                 <img
                                   src={item.src}
                                   alt={`${projectText.title} ${item.mediaIndex + 1}`}
+                                  loading="lazy"
+                                  decoding="async"
                                   draggable="false"
                                 />
                               )}
@@ -836,18 +916,19 @@ function getImageDescription(project, index) {
                  
             {media.type === "video" ? (
             <video
-                src={media.src}
-                poster={media.poster}
-                muted
-                autoPlay
-                loop
-                playsInline
-                preload="metadata"
+              src={media.src}
+              poster={media.poster}
+              muted
+              loop
+              playsInline
+              preload="none"
             />
             ) : (
             <img
-                src={media.src}
-                alt={`${getProjectText(selectedProject).title} ${index + 1}`}
+              src={media.src}
+              alt={`${getProjectText(selectedProject).title} ${index + 1}`}
+              loading="lazy"
+              decoding="async"
             />
             )}
 

@@ -456,9 +456,9 @@ function App() {
           <div className="cv-hero-visual">
             <div className="cv-photo">
               <img
-                src="/cv.jpg"
+                src="/cv-optimized.webp"
                 alt="Profile"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>

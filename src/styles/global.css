@@ -1375,3 +1375,298 @@ button {
 .cv-certificate-footer {
   margin-top: 18px;
 }
+
+
+/* =========================================
+   MOBILE REFINEMENTS — ABOUT ME
+========================================= */
+
+@media (max-width: 600px) {
+  .about-intro {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .about-intro h1 {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(32px, 10vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .about-intro p {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .more-button {
+    width: min(100%, 260px);
+    max-width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+  }
+}
+
+
+/* =========================================
+   ABOUT PAGE — MOBILE WIDTH FIX
+========================================= */
+
+@media (max-width: 600px) {
+  .about-page {
+    width: 100%;
+    min-width: 0;
+    padding: 90px 5% 75px;
+    overflow: hidden;
+  }
+
+  .about-scroll {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 0;
+    padding: 30px 0 60px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .about-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    gap: 35px;
+  }
+
+  .about-intro {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .about-intro h1 {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(29px, 9vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .about-intro p {
+    width: 100%;
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  .more-button {
+    width: min(100%, 260px);
+    max-width: 100%;
+    gap: 14px;
+    padding: 14px 16px;
+    justify-content: space-between;
+  }
+
+  .about-visual {
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+  }
+
+  .visual-circle {
+    width: min(190px, 65vw);
+    flex-shrink: 0;
+  }
+}
+
+
+/* =========================================
+   MOBILE ABOUT — FLEX WIDTH CORRECTION
+========================================= */
+
+@media (max-width: 600px) {
+  .about-page {
+    display: block;
+    width: 100vw;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 90px 5% 75px;
+  }
+
+  .about-scroll {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 30px 0 60px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    gap: 35px;
+  }
+
+  .about-intro {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .about-intro h1 {
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(27px, 9vw, 36px);
+    letter-spacing: -1.5px;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .about-intro p {
+    width: 100%;
+    max-width: none;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ABOUT ME — SMALL SCREEN LAYOUT */
+@media (max-width: 600px) {
+  .about-page {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .about-scroll {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .about-hero {
+    gap: 24px;
+  }
+
+  .about-intro h1 {
+    font-size: clamp(25px, 8vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+    max-width: 100%;
+  }
+
+  .about-intro p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 20px;
+  }
+
+  .about-visual {
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .visual-circle {
+    width: min(190px, 65vw);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .visual-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ABOUT ME — TABLET LAYOUT */
+@media (min-width: 601px) and (max-width: 900px) {
+  .about-page {
+    display: block;
+    width: 100vw;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 90px 5% 75px;
+  }
+
+  .about-scroll {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    height: 100%;
+    margin: 0 auto;
+    padding: 30px 0 60px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 30%);
+    width: 100%;
+    min-width: 0;
+    gap: clamp(20px, 4vw, 35px);
+    align-items: center;
+  }
+
+  .about-intro {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .about-intro h1 {
+    max-width: 100%;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.12;
+    overflow-wrap: normal;
+  }
+
+  .about-intro p {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .about-visual {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .visual-circle {
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .visual-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

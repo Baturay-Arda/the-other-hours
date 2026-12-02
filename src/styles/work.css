@@ -7,11 +7,12 @@
 
 .work-page-content {
   width: 100%;
-  height: 100%;
+  height: calc(100% - 70px);
+  margin-top: 70px;
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 125px 9% 100px;
+  padding: 55px 9% 100px;
   text-align: left;
 
   scrollbar-width: thin;
@@ -260,12 +261,6 @@
 
   cursor: pointer;
   transition: 0.3s ease;
-}
-
-.work-arrow:hover {
-  color: #17121d;
-  background: white;
-  transform: scale(1.1);
 }
 
 .work-arrow-left {
@@ -671,21 +666,39 @@
    PROJECT NAVIGATION ARROWS
 ========================================= */
 
-.work-project-arrow {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 12;
+/* =========================================
+   PROJECT NAVIGATION
+========================================= */
 
-  width: 48px;
-  height: 48px;
+.work-project-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: -20px auto 18px;
+  flex-shrink: 0;
+}
+
+.work-project-navigation.is-first-project {
+  justify-content: flex-end;
+}
+
+.work-project-arrow {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
   color: white;
-  font-size: 25px;
+  font-size: 20px;
 
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
@@ -697,18 +710,33 @@
   transition: all 0.3s ease;
 }
 
+/* Keyboard accessibility */
+.work-project-arrow:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.work-project-arrow-label {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+  color: white;
+  opacity: 0.7;
+
+  pointer-events: none;
+}
+
 .work-project-arrow:hover {
   color: #17121d;
   background: white;
   transform: translateY(-50%) scale(1.1);
-}
-
-.work-project-arrow-left {
-  left: 35px;
-}
-
-.work-project-arrow-right {
-  right: 35px;
 }
 
 .work-project-arrow-label {
@@ -780,7 +808,7 @@
 @media (max-width: 768px) {
 
   .work-page-content {
-    padding: 110px 6% 80px;
+    padding: 40px 6% 80px;
   }
 
   .work-heading {
@@ -886,20 +914,6 @@
     height: 36px;
     font-size: 19px;
   }
-
-  .work-project-arrow-left {
-    left: 10px;
-  }
-
-  .work-project-arrow-right {
-    right: 10px;
-  }
-
-  .work-project-arrow-label {
-    bottom: calc(100% + 9px);
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
 }
 
 /* =========================================
@@ -909,7 +923,7 @@
 @media (max-width: 480px) {
 
   .work-page-content {
-    padding: 100px 5% 65px;
+    padding: 30px 5% 65px;
   }
 
   .work-heading {
@@ -954,10 +968,27 @@
     height: 125px;
   }
 
+  /* Carousel arrows: place below the cards */
+  .work-carousel-area {
+    height: 285px;
+  }
+
   .work-arrow {
+    top: auto;
+    bottom: 0;
     width: 30px;
     height: 30px;
     font-size: 16px;
+  }
+
+  .work-arrow-left {
+    left: calc(50% - 38px);
+    right: auto;
+  }
+
+  .work-arrow-right {
+    right: calc(50% - 38px);
+    left: auto;
   }
 
   .work-preview-screen,
@@ -1003,14 +1034,6 @@
 
   .work-detail-meta {
     margin-top: 25px;
-  }
-
-  .work-project-arrow-left {
-    left: 5px;
-  }
-
-  .work-project-arrow-right {
-    right: 5px;
   }
 
   .back-home-button {
@@ -1072,4 +1095,18 @@
   .back-home-button {
     transition-duration: 0.01ms;
   }
+}
+
+/* Keep navigation arrows visually consistent */
+.work-arrow,
+.work-project-arrow {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.work-arrow:focus,
+.work-project-arrow:focus {
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+  transform: none;
 }

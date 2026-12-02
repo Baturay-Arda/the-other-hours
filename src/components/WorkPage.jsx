@@ -844,40 +844,7 @@ function getImageDescription(project, index) {
       ×
     </button>
 
-    {/* PREVIOUS PROJECT */}
-      {selectedProjectIndex > 0 && (
-        <button
-            className="work-project-arrow work-project-arrow-left"
-            onClick={() => moveProject(-1)}
-            aria-label={isEN ? "Previous project" : "Önceki proje"}
-        >
-            <span className="work-project-arrow-label">
-            {isEN ? "PROJECT" : "PROJE"}{" "}
-            {String(selectedProjectIndex).padStart(2, "0")}
-            </span>
-            ←
-        </button>
-        )}
-    
-
-    {/* NEXT PROJECT */}
-    {selectedCategory.projects.length > 1 && (
-      <button
-        className="work-project-arrow work-project-arrow-right"
-        onClick={() => moveProject(1)}
-        aria-label={isEN ? "Next project" : "Sonraki proje"}
-        >
-        <span className="work-project-arrow-label">
-            {isEN ? "PROJECT" : "PROJE"}{" "}
-            {String(
-            (selectedProjectIndex + 1) % selectedCategory.projects.length + 1
-            ).padStart(2, "0")}
-        </span>
-        →
-      </button>
-    )}
-
-    {/* PROJECT HEADING */}
+        {/* PROJECT HEADING */}
     <div className="work-preview-heading">
 
       <span className="eyebrow">
@@ -888,6 +855,45 @@ function getImageDescription(project, index) {
       <h2>{getProjectText(selectedProject).title}</h2>
 
     </div>
+
+    {/* PROJECT NAVIGATION */}
+    {selectedCategory.projects.length > 1 && (
+      <div
+        className={`work-project-navigation ${
+          selectedProjectIndex === 0 ? "is-first-project" : "has-previous"
+        }`}
+      >
+
+        {selectedProjectIndex > 0 && (
+          <button
+            className="work-project-arrow"
+            onClick={() => moveProject(-1)}
+            aria-label={isEN ? "Previous project" : "Önceki proje"}
+          >
+            ←
+            <span className="work-project-arrow-label">
+              {isEN ? "PROJECT" : "PROJE"}{" "}
+              {String(selectedProjectIndex).padStart(2, "0")}
+            </span>
+          </button>
+        )}
+
+        <button
+          className="work-project-arrow"
+          onClick={() => moveProject(1)}
+          aria-label={isEN ? "Next project" : "Sonraki proje"}
+        >
+          →
+          <span className="work-project-arrow-label">
+            {isEN ? "PROJECT" : "PROJE"}{" "}
+            {String(
+              (selectedProjectIndex + 1) % selectedCategory.projects.length + 1
+            ).padStart(2, "0")}
+          </span>
+        </button>
+
+      </div>
+    )}
 
     {/* PROJECT IMAGES */}
     <div className="work-preview-grid">

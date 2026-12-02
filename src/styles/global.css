@@ -182,7 +182,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 10;
+  z-index: 20;
 }
 
 .brand,
@@ -598,7 +598,11 @@ button {
 
 @media (max-width: 768px) {
   .about-music {
-    padding: 60px 6vw 70px;
+    padding: 60px 0 70px;
+  }
+
+  .spotify-container iframe {
+    height: 600px;
   }
 
   .spotify-container iframe {

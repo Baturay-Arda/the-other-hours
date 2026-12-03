@@ -194,22 +194,6 @@ function App() {
 
   return (
     <main className="site-container">
-      <div
-        style={{
-          position: "fixed",
-          bottom: 10,
-          left: 10,
-          zIndex: 99999,
-          padding: "10px",
-          background: "#fff",
-          color: "#000",
-          fontSize: "12px",
-          maxWidth: "90%",
-          overflowWrap: "anywhere",
-        }}
-      >
-        VIDEO DEBUG: {videoDebug}
-      </div>
 
       {/* BACKGROUND */}
       <div className={`background background-${activePage}`}>

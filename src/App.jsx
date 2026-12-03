@@ -224,7 +224,8 @@ function App() {
       {/* NAVBAR */}
       <header className="navbar">
         <button
-          className="brand"
+          className="brand notranslate"
+          translate="no"
           onClick={() => {
             setShowCV(false);
             setActivePage("home");
@@ -381,7 +382,7 @@ function App() {
                 <div className="spotify-container">
                   {spotifyActive && (
                     <iframe
-                      title="The Other Hours Spotify Playlist"
+                      title="The Other Hours. Spotify Playlist"
                       src="https://open.spotify.com/embed/playlist/7gs0NadIB4rbQGeHfcxQhD?utm_source=generator&theme=0"
                       width="100%"
                       height="730"
@@ -429,7 +430,9 @@ function App() {
 
         {/* HEADER */}
         <div className="cv-header">
-          <span>THE OTHER HOURS.</span>
+          <span className="notranslate" translate="no">
+            THE OTHER HOURS.
+          </span>
           <span>{t.cvLabel} / 2026</span>
         </div>
 
@@ -746,7 +749,9 @@ function App() {
 
       {/* FOOTER */}
       <footer className="footer">
-        <span>© THE OTHER HOURS 2026</span>
+        <span className="notranslate" translate="no">
+          © THE OTHER HOURS 2026
+        </span>
         <span>DEVELOPED WITH CREATIVITY.</span>
       </footer>
 

@@ -1729,3 +1729,33 @@ button {
     font-size: 11px;
   }
 }
+
+/* =========================================
+   PORTRAIT ORIENTATION NOTICE
+========================================= */
+
+@media screen and (orientation: landscape) and (max-width: 900px) {
+  body::after {
+    content: "PLEASE ROTATE YOUR DEVICE\A\A This experience is designed for portrait orientation.";
+
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+    text-align: center;
+    white-space: pre-line;
+
+    background: #17121d;
+    color: #ffffff;
+
+    font-family: 'syne.bold', sans-serif;
+    font-size: clamp(17px, 4vw, 25px);
+    line-height: 1.8;
+    letter-spacing: 1px;
+  }
+}

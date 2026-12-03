@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/global.css";
 
+const [videoDebug, setVideoDebug] = useState("Video henüz başlamadı");
 const WorkPage = lazy(() => import("./components/WorkPage"));
 
 function App() {
@@ -194,6 +195,22 @@ function App() {
 
   return (
     <main className="site-container">
+      <div
+        style={{
+          position: "fixed",
+          bottom: 10,
+          left: 10,
+          zIndex: 99999,
+          padding: "10px",
+          background: "#fff",
+          color: "#000",
+          fontSize: "12px",
+          maxWidth: "90%",
+          overflowWrap: "anywhere",
+        }}
+      >
+        VIDEO DEBUG: {videoDebug}
+      </div>
 
       {/* BACKGROUND */}
       <div className={`background background-${activePage}`}>
@@ -205,11 +222,31 @@ function App() {
             muted
             loop
             playsInline
-            webkit-playsinline="true"
             preload="auto"
             aria-hidden="true"
+            onLoadStart={() => setVideoDebug("Video yüklenmeye başladı")}
+            onLoadedMetadata={() => setVideoDebug("Metadata yüklendi")}
+            onLoadedData={() => setVideoDebug("İlk kare yüklendi")}
             onCanPlay={(e) => {
-              e.currentTarget.play().catch(() => {});
+              setVideoDebug("Oynatılabilir durumda; play() deneniyor");
+
+              e.currentTarget.play()
+                .then(() => setVideoDebug("PLAY BAŞARILI"))
+                .catch((error) => {
+                  setVideoDebug("PLAY HATASI: " + error.name + " - " + error.message);
+                });
+            }}
+            onPlaying={() => setVideoDebug("VİDEO OYNUYOR")}
+            onWaiting={() => setVideoDebug("Video bekliyor")}
+            onStalled={() => setVideoDebug("Video yüklemesi durdu")}
+            onError={(e) => {
+              const error = e.currentTarget.error;
+              setVideoDebug(
+                "VIDEO ERROR: " +
+                (error?.code ?? "Bilinmiyor") +
+                " - " +
+                (error?.message ?? "Açıklama yok")
+              );
             }}
           >
             <source

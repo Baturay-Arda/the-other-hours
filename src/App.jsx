@@ -103,7 +103,7 @@ function App() {
 
     TR: {
       title: "THE OTHER HOURS.",
-      subtitle: "YAZILIM · TASARIM · YARATICI DÜŞÜNCE",
+      subtitle: "YAZILIM · TASARIM · SOSYAL MEDYA",
       description: "Her şey sıradan görünmek zorunda değil.",
       about: "HAKKIMDA",
       work: "ÇALIŞMALARIM",
@@ -205,10 +205,17 @@ function App() {
             muted
             loop
             playsInline
-            preload="metadata"
+            webkit-playsinline="true"
+            preload="auto"
             aria-hidden="true"
+            onCanPlay={(e) => {
+              e.currentTarget.play().catch(() => {});
+            }}
           >
-            <source src="/home-background-fixed-no-white-start.mp4" type="video/mp4" />
+            <source
+              src="/home-background-fixed-no-white-start.mp4"
+              type="video/mp4"
+            />
           </video>
         )}
 

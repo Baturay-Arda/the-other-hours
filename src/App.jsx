@@ -32,7 +32,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = language === "EN" ? "en" : "tr";
   }, [language]);
-  
+
   const [showCV, setShowCV] = useState(false);
   const [spotifyActive, setSpotifyActive] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
@@ -79,10 +79,10 @@ function App() {
           description: "Content Planning & Design - Account Management - Social Media Ads / Meta Ads",
         },
       ],
-      approachLabel: "03 / MY APPROACH",
-      approachTitle: "NOT EVERYTHING NEEDS TO MAKE SENSE.",
+      approachLabel: "03 / A GUIDING THOUGHT",
+      approachTitle: "“Türk gençliği amaca, bizim yüksek ülkümüze durmadan, yorulmadan yürüyecektir.”",
       approachText:
-        "Some things are better felt than figured out.",
+        "- MUSTAFA KEMAL ATATÜRK",
       workTitle: "SELECTED WORKS.",
       workDescription:
         "Software projects, creative experiments and visual explorations.",

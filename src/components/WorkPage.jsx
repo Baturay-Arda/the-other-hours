@@ -10,7 +10,7 @@ const portfolio = [
     projects: [
       {
         id: "dev-01",
-        title: "THE OTHER HOURS — PERSONAL PORTFOLIO WEBSITE",
+        title: "THE OTHER HOURS. — PERSONAL PORTFOLIO WEBSITE",
         description: "A personal website designed and developed from scratch, combining creative visuals, interactive elements and a distinctive digital identity.",
         year: "2026",
         tools: "React.js · JavaScript · CSS3 - Motion - Responsive Web Design",
@@ -35,7 +35,7 @@ const portfolio = [
     projects: [
       {
         id: "design-01",
-        title: "THE OTHER HOURS - WEB DESIGN",
+        title: "THE OTHER HOURS. - WEB DESIGN",
         description: "A personal website designing with color theme, fonts and slides.",
         year: "2026",
         tools: "UI Design - Motion - Vite - Figma - JavaScript/JSX - CSS - Illustrator - After Effects",
@@ -107,7 +107,7 @@ const portfolio = [
         tools: "Photoshop · Illustrator - Canva - Branding - QR Code Integration",
         images: [
           "/work/graphic-design/project-01/yeni-optimized.webp",
-          "/work/graphic-design/project-01/2-optimized.webp",
+          "/work/graphic-design/project-01/kart2.webp",
         ],
       },
       {
@@ -239,14 +239,14 @@ function WorkPage({ language, setActivePage, isActive }) {
 
     projects: {
       "dev-01": {
-        title: "THE OTHER HOURS — PERSONAL PORTFOLIO WEBSITE",
+        title: "THE OTHER HOURS. — PERSONAL PORTFOLIO WEBSITE",
         description:
           "A personal website designed and developed from scratch, combining creative visuals, interactive elements and a distinctive digital identity.",
         tools: "React.js - JavaScript - CSS3 - Motion - Responsive Web Design",
       },
 
       "design-01": {
-        title: "THE OTHER HOURS - WEB DESIGN",
+        title: "THE OTHER HOURS. - WEB DESIGN",
         description:
           "A visual exploration of phonts.",
         tools: "UI Design - Motion - Vite - Figma - JavaScript/JSX - CSS - Illustrator - After Effects",
@@ -312,14 +312,14 @@ function WorkPage({ language, setActivePage, isActive }) {
 
     projects: {
       "dev-01": {
-        title: "THE OTHER HOURS — KİŞİSEL PORTFÖY WEB SİTESİ",
+        title: "THE OTHER HOURS. — KİŞİSEL PORTFÖY WEB SİTESİ",
         description:
           "Yaratıcı görselleri, etkileşimli öğeleri ve kendine özgü dijital kimliği bir araya getiren, sıfırdan tasarlanıp geliştirilen kişisel bir web sitesi.",
         tools: "React.js - JavaScript - CSS3 - Motion - Duyarlı Web Tasarımı",
       },
 
       "design-01": {
-        title: "THE OTHER HOURS - WEB TASARIMI",
+        title: "THE OTHER HOURS. - WEB TASARIMI",
         description:
           "Bireysel web sitemin dijital arayüzleri, sayfa düzenleri, renk paletleri, kullanılan fontlar ve kullanıcı odaklı tasarım üzerine görsel bir keşif.",
         tools: "Arayüz Tasarımı - Motion - Vite - Figma - JavaScript/JSX - CSS - Illustrator - After Effects",

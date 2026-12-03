@@ -28,6 +28,11 @@ function App() {
       }
     }, [activePage]);
   const [language, setLanguage] = useState("EN");
+
+  useEffect(() => {
+    document.documentElement.lang = language === "EN" ? "en" : "tr";
+  }, [language]);
+  
   const [showCV, setShowCV] = useState(false);
   const [spotifyActive, setSpotifyActive] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);

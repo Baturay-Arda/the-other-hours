@@ -410,6 +410,11 @@ button {
   margin-top: 25px;
 }
 
+.about-approach p {
+  text-align: right;
+  margin-left: auto;
+}
+
 .about-visual {
   display: flex;
   flex-direction: column;

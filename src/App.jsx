@@ -80,7 +80,7 @@ function App() {
         },
       ],
       approachLabel: "03 / A GUIDING THOUGHT",
-      approachTitle: "“Türk gençliği amaca, bizim yüksek ülkümüze durmadan, yorulmadan yürüyecektir.”",
+      approachTitle: "“THE YOUTH OF TÜRKİYE WILL MARCH TOWARD OUR LOFTY IDEAL, TIRELESSLY AND WITHOUT PAUSE.”",
       approachText:
         "- MUSTAFA KEMAL ATATÜRK",
       workTitle: "SELECTED WORKS.",
@@ -141,10 +141,10 @@ function App() {
           description: "İçerik Planlama ve Görsel Tasarım - Hesap Yönetimi ve Etkileşim - Dijital Reklam Yönetimi",
         },
       ],
-      approachLabel: "03 / YAKLAŞIMIM",
-      approachTitle: "HER ŞEYİN MANTIKLI OLMASI GEREKMİYOR.",
+      approachLabel: "03 / BANA YOL GÖSTEREN DÜŞÜNCE",
+      approachTitle: "“TÜRK GENÇLİĞİ AMACA, BİZİM YÜKSEK ÜLKÜMÜZE DURMADAN, YORULMADAN YÜRÜYECEKTİR.”",
       approachText:
-        "Bazı şeyler çözülmekten ziyade hissedilmek için vardır.",
+        "- MUSTAFA KEMAL ATATÜRK",
       workTitle: "SEÇİLİ ÇALIŞMALAR.",
       workDescription:
         "Yazılım projeleri, yaratıcı denemeler ve görsel çalışmalar.",

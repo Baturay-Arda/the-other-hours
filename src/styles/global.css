@@ -1736,7 +1736,7 @@ button {
 
 @media screen and (orientation: landscape) and (max-width: 900px) {
   body::after {
-    content: "PLEASE ROTATE YOUR DEVICE\A\A This experience is designed for portrait orientation.";
+    content: "THE OTHER HOURS.\A\A PLEASE RETURN TO PORTRAIT MODE.";
 
     position: fixed;
     inset: 0;
@@ -1746,16 +1746,18 @@ button {
     align-items: center;
     justify-content: center;
 
-    padding: 35px;
-    text-align: center;
-    white-space: pre-line;
-
+    padding: 30px;
     background: #17121d;
     color: #ffffff;
 
+    text-align: center;
+    white-space: pre-line;
+
     font-family: 'syne.bold', sans-serif;
-    font-size: clamp(17px, 4vw, 25px);
-    line-height: 1.8;
-    letter-spacing: 1px;
+    font-size: clamp(15px, 3vw, 21px);
+    line-height: 2;
+    letter-spacing: 2px;
+
+    pointer-events: auto;
   }
 }

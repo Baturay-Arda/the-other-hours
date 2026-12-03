@@ -270,7 +270,9 @@ function App() {
           <section className="page home-page">
             <div className="home-content">
               <span className="eyebrow">{t.subtitle}</span>
-              <h1>{t.title}</h1>
+              <h1 className="notranslate" translate="no">
+                {t.title}
+              </h1>
               <p>{t.description}</p>
 
               <div className="home-buttons">

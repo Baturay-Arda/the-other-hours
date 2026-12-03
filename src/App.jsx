@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/global.css";
@@ -7,6 +7,7 @@ const WorkPage = lazy(() => import("./components/WorkPage"));
 
 function App() {
   const [videoDebug, setVideoDebug] = useState("Video henüz başlamadı");
+  const videoRef = useRef(null);
   const [activePage, setActivePage] = useState("home");
   const [hasVisitedWork, setHasVisitedWork] = useState(false);
     useEffect(() => {
@@ -212,11 +213,40 @@ function App() {
         VIDEO DEBUG: {videoDebug}
       </div>
 
+      <button
+        onClick={() => {
+          const video = videoRef.current;
+
+          if (!video) {
+            setVideoDebug("Video elementi bulunamadı");
+            return;
+          }
+
+          video.muted = true;
+
+          video.play()
+            .then(() => setVideoDebug("DOKUNUŞLA PLAY BAŞARILI"))
+            .catch((error) =>
+              setVideoDebug("DOKUNUŞ HATASI: " + error.name + " - " + error.message)
+            );
+        }}
+        style={{
+          position: "fixed",
+          bottom: 65,
+          left: 10,
+          zIndex: 99999,
+          padding: "12px",
+        }}
+      >
+        VİDEOYU BAŞLAT
+      </button>
+
       {/* BACKGROUND */}
       <div className={`background background-${activePage}`}>
 
         {activePage === "home" && (
           <video
+            ref={videoRef}
             className="home-video"
             autoPlay
             muted

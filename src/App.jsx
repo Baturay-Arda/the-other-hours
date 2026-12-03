@@ -222,6 +222,7 @@ function App() {
             muted
             loop
             playsInline
+            controls
             preload="auto"
             aria-hidden="true"
             onLoadStart={() => setVideoDebug("Video yüklenmeye başladı")}

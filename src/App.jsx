@@ -250,6 +250,7 @@ function App() {
             className="home-video"
             autoPlay
             muted
+            defaultMuted
             loop
             playsInline
             preload="auto"
@@ -258,12 +259,22 @@ function App() {
             onLoadedMetadata={() => setVideoDebug("Metadata yüklendi")}
             onLoadedData={() => setVideoDebug("İlk kare yüklendi")}
             onCanPlay={(e) => {
-              setVideoDebug("Oynatılabilir durumda; play() deneniyor");
+              const video = e.currentTarget;
 
-              e.currentTarget.play()
-                .then(() => setVideoDebug("PLAY BAŞARILI"))
+              video.muted = true;
+              video.defaultMuted = true;
+              video.playsInline = true;
+
+              setVideoDebug("Oynatılabilir durumda; sessiz oynatma deneniyor");
+
+              video.play()
+                .then(() => {
+                  setVideoDebug("PLAY BAŞARILI");
+                })
                 .catch((error) => {
-                  setVideoDebug("PLAY HATASI: " + error.name + " - " + error.message);
+                  setVideoDebug(
+                    "PLAY HATASI: " + error.name + " - " + error.message
+                  );
                 });
             }}
             onPlaying={() => setVideoDebug("VİDEO OYNUYOR")}

@@ -3,10 +3,10 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/global.css";
 
-const [videoDebug, setVideoDebug] = useState("Video henüz başlamadı");
 const WorkPage = lazy(() => import("./components/WorkPage"));
 
 function App() {
+  const [videoDebug, setVideoDebug] = useState("Video henüz başlamadı");
   const [activePage, setActivePage] = useState("home");
   const [hasVisitedWork, setHasVisitedWork] = useState(false);
     useEffect(() => {

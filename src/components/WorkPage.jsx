@@ -26,6 +26,48 @@ const portfolio = [
           "/work/web-development/project-01/Ekran-görüntüsü-2026-12-04-034221.webp",
           "/work/web-development/project-01/Ekran-görüntüsü-2026-12-04-034233.webp",
         ],
+        imageDescriptions: [
+        {
+            EN: "The homepage introduces the portfolio, featuring bilingual language support and intuitive navigation to the About Me and My Work sections.",
+            TR: "Portfolyonun ana giriş sayfası; çift dilli dil desteği ve About Me ile My Work bölümlerine kolay erişim sağlayan sezgisel bir gezinme deneyimi sunar.",
+        },
+        {
+            EN: "An introduction to my background and creative identity, featuring a link to the More About Me page and an overview of my creative fields.",
+            TR: "Kişisel geçmişimi ve yaratıcı kimliğimi tanıtan bu bölüm, More About Me sayfasına yönlendirme ve yaratıcı alanlarıma genel bir bakış sunar.",
+        },
+        {
+            EN: "A space dedicated to the thoughts that guide my creative journey and the music that accompanies me throughout the process.",
+            TR: "Yaratıcı yolculuğuma yön veren düşüncelere ve üretim sürecime eşlik eden müziklere ayrılmış kişisel bir alan.",
+        },
+        {
+            EN: "A closer look at my personal and professional background, featuring a bilingual CV download option alongside my education and experience.",
+            TR: "Kişisel ve profesyonel geçmişime daha yakından bir bakış; Türkçe ve İngilizce CV indirme seçeneğinin yanı sıra eğitim ve deneyim bilgilerimi içerir.",
+        },
+        {
+            EN: "An overview of my certifications and selected projects. Each certificate can be opened individually to explore its original visual document.",
+            TR: "Sertifikalarımı ve seçili projelerimi bir araya getiren bu bölümde, her sertifika kendi orijinal görsel belgesi üzerinden ayrı ayrı incelenebilir.",
+        },
+        {
+            EN: "A categorized overview of my technical skills, covering web development, databases, programming, and tools & environments, alongside my interests and social links.",
+            TR: "Web development, veritabanları, programlama ve araçlar & ortamlar başlıkları altında teknik yetkinliklerimi, ilgi alanlarımı ve sosyal bağlantılarımı bir araya getirir.",
+        },
+        {
+            EN: "A curated collection of web development projects presented through an interactive carousel. Images and videos can be explored by dragging, using navigation arrows, or clicking individual items. Videos play during carousel rotation.",
+            TR: "Web development projelerimden oluşan seçilmiş bir koleksiyon. Sürükleme, gezinme okları veya görsellere tıklama yoluyla incelenebilen interaktif bir carousel yapısına sahiptir. Videolar carousel hareketi sırasında oynatılır.",
+        },
+        {
+            EN: "Selected web design and graphic design projects displayed in interactive carousels, allowing visitors to browse through visual content using drag gestures, navigation arrows, or direct selection.",
+            TR: "Web design ve graphic design alanlarındaki seçilmiş çalışmalarımı interaktif carousel yapılarıyla sunar. Ziyaretçiler içerikleri sürükleme, gezinme okları veya doğrudan seçim yoluyla keşfedebilir.",
+        },
+        {
+            EN: "An interactive project preview that brings together project visuals, videos, and descriptions. Visitors can browse between projects, explore their media in a gallery-style layout, and access more information through the View Details button.",
+            TR: "Proje görsellerini, videolarını ve açıklamalarını bir araya getiren interaktif bir önizleme alanı. Ziyaretçiler projeler arasında geçiş yapabilir, içerikleri galeri düzeninde inceleyebilir ve View Details butonuyla daha fazla bilgiye ulaşabilir.",
+        },
+        {
+            EN: "A detailed presentation of the selected project, featuring its title, description, year, tools, and technologies. Images support zoom interaction, while videos play automatically and can be paused or controlled.",
+            TR: "Seçilen projenin başlığını, açıklamasını, yılını, kullanılan araçlarını ve teknolojilerini içeren detaylı bir sunum alanı. Görseller yakınlaştırılabilir; videolar otomatik oynatılır ve duraklatılarak kontrol edilebilir.",
+        },
+      ]
       },
     ],
   },

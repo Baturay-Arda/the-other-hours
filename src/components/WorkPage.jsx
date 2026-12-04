@@ -46,6 +46,7 @@ const portfolio = [
           "/work/web-design/project-01/Syne BOLD (2)-optimized.webp",
           "/work/web-design/project-01/COLORPALETTE-optimized.webp",
           "/work/web-design/project-01/Minimalist Masaüstünde Dijital Tasarım-optimized.webp",
+          "/work/web-design/project-01/COLOR.webp",
         ],
         videos: [
             {
@@ -78,6 +79,10 @@ const portfolio = [
         {
             EN: "The website was designed to provide a consistent and seamless user experience across different devices, including desktop computers, tablets, and mobile phones. Its responsive layout adapts to various screen sizes while preserving the visual identity, typography, color palette, and overall design structure. This approach ensures accessibility, readability, and visual consistency across all devices.",
             TR: "Web sitesi; masaüstü bilgisayar, tablet ve mobil cihazlar dahil olmak üzere farklı ekranlarda tutarlı ve kesintisiz bir kullanıcı deneyimi sunacak şekilde tasarlandı. Duyarlı tasarım yapısı, görsel kimliği, tipografiyi, renk paletini ve genel tasarım bütünlüğünü koruyarak farklı ekran boyutlarına uyum sağlıyor. Bu yaklaşım sayesinde tüm cihazlarda erişilebilirlik, okunabilirlik ve görsel tutarlılık sağlanıyor.",
+        },
+        {
+            EN: "A bilingual interface designed to provide a seamless experience in both English and Turkish, maintaining visual consistency, accessibility and usability across languages.",
+            TR: "İngilizce ve Türkçe dillerinde kesintisiz bir kullanıcı deneyimi sunmak üzere tasarlanmış; her iki dilde de görsel bütünlüğü, erişilebilirliği ve kullanım kolaylığını koruyan çift dilli arayüz.",
         },
         {
             EN: "A custom background animation was created using Adobe Illustrator and After Effects to enhance the visual identity of the homepage. Designed as an MP4 video, it features fluid color movements and dynamic transitions, adding depth and motion while complementing the overall atmosphere of the design.",

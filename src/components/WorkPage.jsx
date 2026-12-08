@@ -69,6 +69,52 @@ const portfolio = [
         },
       ]
       },
+      {
+        id: "dev-02",
+        title: "THE OTHER HOURS. — PERSONAL PORTFOLIO WEBSITE",
+        description: "A personal website designed and developed from scratch, combining creative visuals, interactive elements and a distinctive digital identity.",
+        year: "2026",
+        tools: "React.js · Vite · JavaScript · CSS3 · Motion · Responsive Web Design · HTML5/JSX",
+        images: [
+          "/work/web-development/project-02/Ekran-görüntüsü-2026-12-08-214048.webp",
+          "/work/web-development/project-02/Ekran-görüntüsü-2026-12-08-214101.webp",
+          "/work/web-development/project-02/Ekran-görüntüsü-2026-12-08-214111.webp",
+          "/work/web-development/project-02/Ekran-görüntüsü-2026-12-08-214126.webp",
+          "/work/web-development/project-02/Ekran-görüntüsü-2026-12-08-214150.webp",
+          "/work/web-development/project-02/Ekran-görüntüsü-2026-12-08-214445.webp",
+          "/work/web-development/project-02/Ekran-görüntüsü-2026-12-08-214512.webp",
+        ],
+        imageDescriptions: [
+        {
+            EN: "A single-page navigation system with interactive section links, a language toggle between English and Turkish, and direct social media integration. The hero section includes an animated infinite marquee, while interactive links allow users to navigate directly to the About section.",
+            TR: "Etkileşimli bölüm bağlantıları, İngilizce ve Türkçe arasında geçiş sağlayan dil seçeneği ve doğrudan sosyal medya yönlendirmeleriyle oluşturulmuş tek sayfalı bir navigasyon yapısı. Ana sayfada sürekli kayan animasyonlu bir metin alanı bulunurken etkileşimli bağlantılar kullanıcıların Hakkımızda bölümüne doğrudan ulaşmasını sağlıyor.",
+        },
+        {
+            EN: "An introduction to my background and creative identity, featuring a link to the More About Me page and an overview of my creative fields.",
+            TR: "Web sitesinin farklı bölümlerini bağlantı tabanlı kaydırma sistemiyle birbirine bağlayan etkileşimli bir navigasyon yapısı. Dünyamızı Keşfet bağlantısı, kullanıcıların Etkinlikler bölümüne doğrudan ulaşmasını sağlayarak içerikler arasında kesintisiz geçiş sunuyor.",
+        },
+        {
+            EN: "A dynamically rendered menu structure built around categorized product data. Menu categories and their respective items are generated from structured data arrays, while interactive navigation connects the section to the full digital menu experience.",
+            TR: "Kategorilere ayrılmış ürün verileri üzerinden dinamik olarak oluşturulan bir menü yapısı. Menü kategorileri ve bunlara ait ürünler yapılandırılmış veri dizileri kullanılarak ekrana aktarılırken etkileşimli yönlendirme, kullanıcıları kapsamlı dijital menü deneyimine ulaştırıyor.",
+        },
+        {
+            EN: "An interactive menu overlay triggered by the Explore Full Menu button. Users can navigate between two menu pages using previous and next controls, with the active page updating dynamically. A close interaction allows users to exit the overlay and return to the main page without leaving the current website.",
+            TR: "Tüm Menüyü Keşfet butonuyla açılan etkileşimli bir menü ekranı. Kullanıcılar önceki ve sonraki sayfa kontrolleri aracılığıyla iki menü sayfası arasında geçiş yapabilir. Aktif sayfa dinamik olarak güncellenirken kapatma kontrolü, mevcut web sitesinden ayrılmadan ana sayfaya geri dönülmesini sağlıyor.",
+        },
+        {
+            EN: "An interactive 3D loyalty card experience powered by pointer-based drag controls. Users can click and drag the card horizontally to rotate it, revealing its front and back sides. The card's displayed side and accompanying information update dynamically according to its rotation.",
+            TR: "İşaretçi tabanlı sürükleme kontrolleriyle oluşturulmuş etkileşimli bir 3D müdavim kartı deneyimi. Kullanıcılar kartı yatay yönde tıklayıp sürükleyerek döndürebilir ve ön ile arka yüzünü görüntüleyebilir. Kartın dönüş açısına bağlı olarak görünen yüzü ve beraberindeki bilgilendirme alanı dinamik biçimde güncelleniyor.",
+        },
+        {
+            EN: "A dynamic event slider that automatically updates its images, titles, categories, and descriptions every three seconds. Users can also navigate between events manually using arrow controls and pagination indicators. The section is complemented by an additional interactive link directing users to Instagram.",
+            TR: "Görselleri, başlıkları, kategorileri ve açıklamaları her üç saniyede bir otomatik olarak güncellenen dinamik bir etkinlik kaydırıcısı. Kullanıcılar ok kontrolleri ve sayfa göstergeleri aracılığıyla etkinlikler arasında manuel olarak da geçiş yapabilir. Bölüm ayrıca kullanıcıları Instagram'a yönlendiren etkileşimli bir bağlantıyla destekleniyor.",
+        },
+        {
+            EN: "An integrated contact section featuring direct Instagram navigation and location information. The footer includes an interactive Back to Top control, allowing users to quickly return to the beginning of the page, alongside external social media links.",
+            TR: "Doğrudan Instagram yönlendirmeleri ve konum bilgilerini içeren bütünleşik bir iletişim bölümü. Footer alanında bulunan etkileşimli Yukarı Dön kontrolü kullanıcıların sayfanın başlangıcına hızlıca dönmesini sağlarken sosyal medya bağlantıları da harici yönlendirme işlevi görüyor.",
+        },
+      ]
+      },
     ],
   },
   {

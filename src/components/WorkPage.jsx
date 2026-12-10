@@ -225,7 +225,7 @@ const portfolio = [
           "/work/graphic-design/project-01/Paragraf metniniz-optimized.webp",
           "/work/graphic-design/project-01/MENU-optimized.webp",
           "/work/graphic-design/project-01/COLOR-optimized.webp",
-          "/work/graphic-design/project-01/COLOR (3)-optimized.webp",
+          "/work/graphic-design/project-01/Paragraf metniniz.webp",
           "/work/graphic-design/project-01/COLOR (2)-optimized.webp"
         ],
         imageDescriptions: [

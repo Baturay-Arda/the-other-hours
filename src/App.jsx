@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/global.css";
+import ProjectBrief from "./components/ProjectBrief";
 
 const WorkPage = lazy(() => import("./components/WorkPage"));
 
@@ -34,6 +35,8 @@ function App() {
   }, [language]);
 
   const [showCV, setShowCV] = useState(false);
+  const [showProjectBrief, setShowProjectBrief] = useState(false);
+  const [briefSessionKey, setBriefSessionKey] = useState(0);
   const [spotifyActive, setSpotifyActive] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
@@ -281,22 +284,35 @@ function App() {
               <p>{t.description}</p>
 
               <div className="home-buttons">
-                <button
-                  className="main-button"
-                  onClick={() => {
-                    setSpotifyActive(true);
-                    setActivePage("about");
-                  }}
-                >
-                  {t.about}
-                  <span>↗</span>
-                </button>
+                <div className="home-main-actions">
+                  <button
+                    className="main-button"
+                    onClick={() => {
+                      setSpotifyActive(true);
+                      setActivePage("about");
+                    }}
+                  >
+                    {t.about}
+                    <span>↗</span>
+                  </button>
+
+                  <button
+                    className="main-button"
+                    onClick={() => setActivePage("work")}
+                  >
+                    {t.work}
+                    <span>↗</span>
+                  </button>
+                </div>
 
                 <button
-                  className="main-button"
-                  onClick={() => setActivePage("work")}
+                  className="project-brief-launch"
+                  onClick={() => {
+                    setBriefSessionKey((key) => key + 1);
+                    setShowProjectBrief(true);
+                  }}
                 >
-                  {t.work}
+                  {language === "EN" ? "START A PROJECT" : "BİR PROJE BAŞLAT"}
                   <span>↗</span>
                 </button>
               </div>
@@ -390,9 +406,7 @@ function App() {
                   {spotifyActive && (
                     <iframe
                       title="The Other Hours. Spotify Playlist"
-                      src="https://open.spotify.com/embed/playlist/7gs0NadIB4rbQGeHfcxQhD?utm_source=generator&theme=0"
-                      width="100%"
-                      height="730"
+                      src="https://open.spotify.com/embed/playlist/7gs0NadIB4rbQGeHfcxQhD"
                       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                       loading="lazy"
                     />
@@ -419,6 +433,15 @@ function App() {
 
         </motion.div>
       </div>
+
+{/* PROJECT BRIEF */}
+<ProjectBrief
+  key={briefSessionKey}
+  isOpen={showProjectBrief}
+  onClose={() => setShowProjectBrief(false)}
+  language={language}
+  setLanguage={setLanguage}
+/>
             
 {/* PERSONAL CV - SLIDES DOWN */}
 <AnimatePresence>
@@ -708,7 +731,11 @@ function App() {
               className="certificate-viewer-content"
               role="dialog"
               aria-modal="true"
-              aria-label={selectedCertificate.name}
+              aria-label={
+                language === "EN"
+                  ? selectedCertificate.nameEN
+                  : selectedCertificate.nameTR
+              }
               initial={{ opacity: 0, scale: 0.75, y: 35 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.85, y: 20 }}

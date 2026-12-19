@@ -585,35 +585,58 @@ button {
   text-align: left;
 }
 
+
+/* SPOTIFY PLAYLIST — SINGLE RESPONSIVE RULESET */
+.about-music {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 .spotify-container {
+  display: block;
   width: 100%;
   max-width: 1020px;
-  margin-top: 35px;
+  min-width: 0;
+  margin: 35px auto 0;
   overflow: hidden;
   border-radius: 14px;
+  box-sizing: border-box;
 }
 
 .spotify-container iframe {
   display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: 730px;
-  border: none;
+  border: 0;
   border-radius: 14px;
+  box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
   .about-music {
+    width: 100%;
+    min-width: 0;
     padding: 60px 0 70px;
   }
 
-  .spotify-container iframe {
-    height: 600px;
+  .spotify-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 30px;
   }
 
   .spotify-container iframe {
-    height: 600px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 352px;
   }
 }
+
 
 
 
@@ -1739,7 +1762,76 @@ button {
    PORTRAIT ORIENTATION NOTICE
 ========================================= */
 
-@media screen and (orientation: landscape) and (max-width: 900px) {
+@media screen and (orientation: landscape)
+  and (max-width: 900px)
+  and (max-height: 500px)
+  and (hover: none)
+  and (pointer: coarse) {  body::after {
+    content: "THE OTHER HOURS.\A\A PLEASE RETURN TO PORTRAIT MODE.";
+
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    background: #17121d;
+    color: #ffffff;
+
+    text-align: center;
+    white-space: pre-line;
+
+    font-family: 'syne.bold', sans-serif;
+    font-size: clamp(15px, 3vw, 21px);
+    line-height: 2;
+    letter-spacing: 2px;
+
+    pointer-events: auto;
+  }
+}
+
+/* ABOUT PAGE — RESPONSIVE WIDTH FIX */
+.page.about-page {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.about-scroll {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.about-music,
+.spotify-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.spotify-container iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   PORTRAIT ORIENTATION NOTICE
+========================================= */
+
+@media screen
+  and (orientation: landscape)
+  and (max-width: 900px)
+  and (max-height: 500px) {
+
   body::after {
     content: "THE OTHER HOURS.\A\A PLEASE RETURN TO PORTRAIT MODE.";
 

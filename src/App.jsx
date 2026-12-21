@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/global.css";
 import ProjectBrief from "./components/ProjectBrief";
+import Contact from "./components/Contact";
 
 const WorkPage = lazy(() => import("./components/WorkPage"));
 
@@ -38,6 +39,7 @@ function App() {
   const [showProjectBrief, setShowProjectBrief] = useState(false);
   const [briefSessionKey, setBriefSessionKey] = useState(0);
   const [spotifyActive, setSpotifyActive] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const positions = {
@@ -783,11 +785,27 @@ function App() {
 
       {/* FOOTER */}
       <footer className="footer">
-        <span className="notranslate" translate="no">
-          © THE OTHER HOURS 2026
-        </span>
+        <span>© THE OTHER HOURS 2026</span>
+
+        <button
+          type="button"
+          className="footer-contact-button"
+          onClick={() => setIsContactOpen(true)}
+        >
+          CONTACT ↗
+        </button>
+
         <span>DEVELOPED WITH CREATIVITY.</span>
       </footer>
+
+      {/* CONTACT OVERLAY */}
+      <AnimatePresence>
+        {isContactOpen && (
+          <Contact
+            onClose={() => setIsContactOpen(false)}
+          />
+        )}
+      </AnimatePresence>
 
     </main> 
   );

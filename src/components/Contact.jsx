@@ -77,7 +77,7 @@ export default function Contact({ onClose }) {
             </h2>
 
             <p>
-              Ideas, collaborations or just a hello.
+              Ideas & Collaborations.
               <br />
               My inbox is always open.
             </p>

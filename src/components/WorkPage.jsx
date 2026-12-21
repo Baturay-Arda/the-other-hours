@@ -71,7 +71,7 @@ const portfolio = [
       },
       {
         id: "dev-02",
-        title: "THE OTHER HOURS. — PERSONAL PORTFOLIO WEBSITE",
+        title: "KOFI. - CAFE BRAND & WEB CONCEPT ",
         description: "A personal website designed and developed from scratch, combining creative visuals, interactive elements and a distinctive digital identity.",
         year: "2026",
         tools: "React.js · Vite · JavaScript · CSS3 · Motion · Responsive Web Design · HTML5/JSX",
@@ -251,6 +251,42 @@ const portfolio = [
         },
         ]
       },
+      {
+        id: "graphic-04",
+        title: "MIDYE — LOGO VARIATIONS",
+        description: "A cohesive visual identity developed to establish KOFI.'s character across different touchpoints. From its color palette and typography to its graphic elements, every detail was designed to create a consistent and recognizable brand experience.",
+        year: "2026",
+        tools: "Graphic Design · Branding - Canva - Illustrator - Photoshop",
+        images: [
+          "/work/graphic-design/project-02/1.webp",
+          "/work/graphic-design/project-02/2.webp",
+          "/work/graphic-design/project-02/3.webp",
+          "/work/graphic-design/project-02/4.webp",
+          "/work/graphic-design/project-02/5.webp"
+        ],
+        imageDescriptions: [
+        {
+            EN: "The MIDYE logo was created by digitizing an original seashell print, bringing a natural texture into the brand's visual identity.",
+            TR: "MIDYE logosu, gerçek bir deniz kabuğundan alınan özgün baskının dijital ortama aktarılmasıyla oluşturuldu. Böylece markanın görsel kimliğine doğal bir doku kazandırıldı.",
+        },
+        {
+            EN: "A window application showcasing how the MIDYE logo integrates into the venue's exterior and becomes part of its visual presence.",
+            TR: "MIDYE logosunun mekânın dış cephesine nasıl entegre olduğunu ve görsel kimliğinin bir parçası hâline geldiğini gösteren cam uygulaması.",
+        },
+        {
+            EN: "A branded napkin design that brings the MIDYE. identity into everyday details of the customer experience.",
+            TR: "MIDYE görsel kimliğini müşteri deneyiminin günlük detaylarına taşıyan markalı peçete tasarımı.",
+        },
+        {
+            EN: "A dimensional signage application demonstrating how the MIDYE logo translates into a physical storefront element.",
+            TR: "MIDYE logosunun üç boyutlu bir tabela uygulamasına dönüştürülerek mekânın dış cephesinde nasıl konumlandığını gösteren tasarım.",
+        },
+        {
+            EN: "A custom coaster design featuring the MIDYE logo, extending the brand identity to one of the venue's essential serving elements.",
+            TR: "MIDYE logosunu öne çıkaran ve marka kimliğini mekânın temel servis ürünlerinden birine taşıyan özel bardak altlığı tasarımı.",
+        },
+        ]
+      },
     ],
   },
 ];
@@ -337,6 +373,12 @@ function WorkPage({ language, setActivePage, isActive }) {
         description:
           "A personal website designed and developed from scratch, combining creative visuals, interactive elements and a distinctive digital identity.",
         tools: "React.js - JavaScript - CSS3 - Motion - Responsive Web Design",
+      },
+
+      "dev-02": {
+        title: "KOFI. - CAFE BRAND & WEB CONCEPT ",
+        description: "A personal website designed and developed from scratch, combining creative visuals, interactive elements and a distinctive digital identity.",
+        tools: "React.js · Vite · JavaScript · CSS3 · Motion · Responsive Web Design · HTML5/JSX",
       },
 
       "design-01": {

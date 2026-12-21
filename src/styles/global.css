@@ -1876,9 +1876,9 @@ button {
 
   background: linear-gradient(
     90deg,
-    rgba(15, 11, 20, 0.48),
-    rgba(25, 16, 27, 0.51),
-    rgba(15, 11, 20, 0.48)
+    rgba(15, 11, 20, 0.28),
+    rgba(25, 16, 27, 0.31),
+    rgba(15, 11, 20, 0.28)
   );
 
   border-top: 1px solid rgba(255, 255, 255, 0.18);

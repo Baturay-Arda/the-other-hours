@@ -186,6 +186,56 @@ const portfolio = [
         },   
         ]
       },
+      {
+        id: "design-02",
+        title: "KOFI. — VISUAL IDENTITY & WEB DESIGN",
+        description: "A personal website designing with color theme, fonts and slides.",
+        year: "2026",
+        tools: "UI Design - Motion - Vite - Figma - JavaScript/JSX - CSS - Illustrator - After Effects",
+        images: [
+          "/work/web-design/project-02/1 (1).webp",
+          "/work/web-design/project-02/6.webp",
+          "/work/web-design/project-02/2 (1).webp",
+          "/work/web-design/project-02/3 (1).webp",
+          "/work/web-design/project-02/4 (1).webp",
+          "/work/web-design/project-02/5 (1).webp",
+        ],    
+        videos: [
+            {
+                src: "/work/web-design/project-02/KOFI-website-1.75x.mp4",
+            },
+        ],    
+        imageDescriptions: [
+        {
+            EN: "The primary color palette defining KOFI.'s visual identity. The colors were selected to complement the brand's warm and natural atmosphere.",
+            TR: "KOFI. web sitesinin görsel kimliğini oluşturan ana renk paleti. Renkler, markanın sıcak ve doğal atmosferini destekleyecek şekilde bir araya getirildi.",
+        },
+        {
+            EN: "A preview of the language switcher interface, allowing users to switch between English and Turkish throughout the website.",
+            TR: "Web sitesinde İngilizce ve Türkçe arasında geçiş yapmayı sağlayan dil seçeneğinin arayüz üzerindeki görünümü.",
+        },
+        {
+            EN: "Boldonse is a bold, distinctive display typeface that reflects KOFI.'s brand personality. Used in the brand logo and prominent headings, it gives the visual identity a recognizable character.",
+            TR: "Boldonse, KOFI. markasının karakterini yansıtan güçlü ve dikkat çekici bir display fontudur. Marka logosunda ve büyük başlıklarda kullanılan bu font, görsel kimliğe kendine özgü bir görünüm kazandırır.",
+        },
+        {
+            EN: "Playfair Display is a serif typeface used in descriptive and editorial content. It adds an elegant and distinctive touch to the overall design.",
+            TR: "Playfair Display, açıklama metinlerinde ve editoryal içeriklerde kullanılan serif bir fonttur. Tasarıma zarif ve karakteristik bir dokunuş katar.",
+        },
+        {
+            EN: "DM Sans is the primary typeface used throughout the website's interface and general content. Its clean and readable design supports the user experience and maintains visual consistency.",
+            TR: "DM Sans, web sitesinin genel metinlerinde ve arayüzünde kullanılan ana fonttur. Sade ve okunabilir yapısıyla kullanıcı deneyimini destekler ve tasarımın bütünlüğünü sağlar.",
+        },
+        {
+            EN: "DM Mono is a monospaced typeface used for navigation, small labels, and technical details. It adds a structured, minimal, and technical feel to the design.",
+            TR: "DM Mono, navigasyon menüsü, küçük etiketler ve teknik detaylarda kullanılan monospaced bir fonttur. Tasarıma düzenli, minimal ve teknik bir görünüm kazandırır.",
+        },    
+        {
+            EN: "A motion showcase presenting KOFI.'s overall website design, page layouts, and transitions between sections. Visual consistency and user experience are brought together through motion and interaction.",
+            TR: "KOFI. web sitesinin genel tasarımını, sayfa düzenini ve bölümler arasındaki geçişleri gösteren hareketli bir sunum. Görsel bütünlük ve kullanıcı deneyimi, hareketli detaylarla birlikte ele alındı.",
+        }, 
+        ]
+      },
     ],
   },
   {

@@ -362,7 +362,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
       ? "Here's an overview of the details you've shared."
       : "Paylaştığınız proje detaylarının genel görünümü.",
     send: isEN ? "COPY BRIEF & OPEN INSTAGRAM" : "ÖZETİ KOPYALA VE INSTAGRAM'I AÇ",
-    another: isEN ? "START ANOTHER PROJECT" : "YENİ BİR PROJE BAŞLAT",
+    another: isEN ? "RESET & START NEW" : "SIFIRLA VE YENİ BAŞLAT",
     close: isEN ? "CLOSE" : "KAPAT",
     saved: isEN ? "PREVIOUS BRIEFS" : "ÖNCEKİ PROJE ÖZETLERİ",
     noAnswer: isEN ? "Not specified" : "Belirtilmedi",

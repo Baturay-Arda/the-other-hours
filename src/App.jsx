@@ -850,7 +850,7 @@ function App() {
           className="footer-contact-button"
           onClick={() => setIsContactOpen(true)}
         >
-          CONTACT <ArrowIcon />
+          CONTACT
         </button>
 
         <span>DEVELOPED WITH CREATIVITY.</span>

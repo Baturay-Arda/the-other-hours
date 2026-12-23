@@ -79,6 +79,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   z-index: 0;
   opacity: 1;
   filter: brightness(0.75);
@@ -1939,14 +1940,5 @@ button {
 
   .footer > span:last-child {
     justify-self: end;
-  }
-}
-
-
-/* MOBILE — DISABLE BACKGROUND VIDEO */
-
-@media (max-width: 600px) {
-  .home-video {
-    display: none !important;
   }
 }

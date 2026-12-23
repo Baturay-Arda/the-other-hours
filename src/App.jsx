@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/global.css";
@@ -7,7 +7,33 @@ import Contact from "./components/Contact";
 
 const WorkPage = lazy(() => import("./components/WorkPage"));
 
+function ArrowIcon({ direction = "up-right", className = "" }) {
+  const paths = {
+    "up-right": "M7 17L17 7M7 7H17V17",
+    left: "M19 12H5M12 19L5 12L12 5",
+    down: "M12 5V19M5 12L12 19L19 12",
+    right: "M5 12H19M12 5L19 12L12 19",
+  };
+
+  return (
+    <svg
+      className={`arrow-icon ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={paths[direction]} />
+    </svg>
+  );
+}
+
 function App() {
+  const homeVideoRef = useRef(null);
+  const [videoFailed, setVideoFailed] = useState(false);
   const [activePage, setActivePage] = useState("home");
   const [hasVisitedWork, setHasVisitedWork] = useState(false);
     useEffect(() => {
@@ -30,6 +56,33 @@ function App() {
       }
     }, [activePage]);
   const [language, setLanguage] = useState("EN");
+
+  useEffect(() => {
+    if (activePage !== "home") return;
+
+    const video = homeVideoRef.current;
+
+    if (!video) return;
+
+    setVideoFailed(false);
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const startVideo = async () => {
+      try {
+        await video.play();
+        setVideoFailed(false);
+      } catch (error) {
+        console.warn("Background video autoplay unavailable:", error);
+        setVideoFailed(true);
+      }
+    };
+
+    startVideo();
+
+  }, [activePage]);
 
   useEffect(() => {
     document.documentElement.lang = language === "EN" ? "en" : "tr";
@@ -206,17 +259,22 @@ function App() {
     <main className="site-container">
 
       {/* BACKGROUND */}
-      <div className={`background background-${activePage}`}>
+      <div className={`background background-${activePage} ${videoFailed ? "video-fallback" : ""}`}>
 
         {activePage === "home" && (
           <video
+            ref={homeVideoRef}
             className="home-video"
             autoPlay
             muted
             loop
             playsInline
+            controls={false}
             preload="auto"
+            poster="/abstract-bg.jpeg"
             aria-hidden="true"
+            onError={() => setVideoFailed(true)}
+            onPlaying={() => setVideoFailed(false)}
           >
             <source
               src="/home-background-fixed-no-white-start.mp4"
@@ -248,7 +306,7 @@ function App() {
           className="language-button"
           onClick={() => setLanguage(language === "EN" ? "TR" : "EN")}
         >
-          {language} ↗
+          {language} <ArrowIcon />
         </button>
       </header>
 
@@ -295,7 +353,7 @@ function App() {
                     }}
                   >
                     {t.about}
-                    <span>↗</span>
+                    <span><ArrowIcon /></span>
                   </button>
 
                   <button
@@ -303,7 +361,7 @@ function App() {
                     onClick={() => setActivePage("work")}
                   >
                     {t.work}
-                    <span>↗</span>
+                    <span><ArrowIcon /></span>
                   </button>
                 </div>
 
@@ -315,7 +373,7 @@ function App() {
                   }}
                 >
                   {language === "EN" ? "START A PROJECT" : "BİR PROJE BAŞLAT"}
-                  <span>↗</span>
+                  <span><ArrowIcon /></span>
                 </button>
               </div>
             </div>
@@ -336,7 +394,7 @@ function App() {
                     onClick={() => setShowCV(true)}
                   >
                     {t.more}
-                    <span>↗</span>
+                    <span><ArrowIcon /></span>
                   </button>
                 </div>
 
@@ -371,7 +429,9 @@ function App() {
                         <p>{service.description}</p>
                       </div>
 
-                      <span className="service-arrow">↗</span>
+                      <span className="service-arrow">
+                        <ArrowIcon />
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -426,7 +486,7 @@ function App() {
                     setActivePage("home");
                   }}
                 >
-                  ← {t.backHome}
+                   <ArrowIcon direction="left" /> {t.backHome}
                 </button>
               </div>
             
@@ -488,7 +548,7 @@ function App() {
               download="Baturay-Arda-Guler-CV.pdf"
             >
               {language === "EN" ? "DOWNLOAD CV" : "ÖZGEÇMİŞİ İNDİR"}
-              <span>↓</span>
+              <span><ArrowIcon direction="down"/></span>
             </a>
           </div>
 
@@ -562,7 +622,7 @@ function App() {
               >
                 <span>0{index + 1}</span>
                 <p>{language === "EN" ? certificate.nameEN : certificate.nameTR}</p>
-                <span>↗</span>
+                <span><ArrowIcon /></span>
               </button>
             ))}
           </div>
@@ -573,7 +633,7 @@ function App() {
                 ? "CLICK TO VIEW"
                 : "GÖRÜNTÜLEMEK İÇİN TIKLA"}
             </span>
-            <span>↗</span>
+            <span><ArrowIcon /></span>
           </div>
 
         </section>
@@ -615,8 +675,6 @@ function App() {
                   <h2>{project.name}</h2>
                   <p>{project.tech}</p>
                 </div>
-
-                <span>↗</span>
               </div>
             ))}
 
@@ -681,7 +739,7 @@ function App() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              EMAIL ↗
+              EMAIL <ArrowIcon />
             </a>
 
             <a
@@ -689,7 +747,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              GITHUB ↗
+              GITHUB <ArrowIcon />
             </a>
 
             <a
@@ -697,7 +755,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              LINKEDIN ↗
+              LINKEDIN <ArrowIcon />
             </a>
 
             <a
@@ -705,7 +763,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              INSTAGRAM ↗
+              INSTAGRAM <ArrowIcon />
             </a>
           </div>
 
@@ -713,7 +771,7 @@ function App() {
             className="cv-back-button"
             onClick={() => setShowCV(false)}
           >
-            ← {t.close}
+            <ArrowIcon direction="left"/> {t.close}
           </button>
         </section>
 
@@ -792,7 +850,7 @@ function App() {
           className="footer-contact-button"
           onClick={() => setIsContactOpen(true)}
         >
-          CONTACT ↗
+          CONTACT <ArrowIcon />
         </button>
 
         <span>DEVELOPED WITH CREATIVITY.</span>

@@ -2,6 +2,58 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import "../styles/work.css";
 
+
+function ArrowIcon({ direction = "right" }) {
+  const rotations = {
+    right: 0,
+    down: 90,
+    left: 180,
+    up: -90,
+  };
+
+  if (direction === "both") {
+    return (
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M5 12H19M5 12L10 7M5 12L10 17M19 12L14 7M19 12L14 17"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{
+        transform: `rotate(${rotations[direction]}deg)`,
+      }}
+    >
+      <path
+        d="M5 12H19M12 5L19 12L12 19"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+
 const portfolio = [
   {
     id: "development",
@@ -873,7 +925,7 @@ function getImageDescription(project, index) {
                     aria-label={labels.previous}
                     onClick={() => moveCarousel(category.id, 1, count)}
                   >
-                    ←
+                     <ArrowIcon direction="left" />
                   </button>
 
                   <div
@@ -971,7 +1023,7 @@ function getImageDescription(project, index) {
                     aria-label={labels.next}
                     onClick={() => moveCarousel(category.id, -1, count)}
                   >
-                    →
+                     <ArrowIcon direction="right" />
                   </button>
 
                 </div>
@@ -979,7 +1031,7 @@ function getImageDescription(project, index) {
 
                 <div className="work-carousel-footer">
                   <span>{labels.drag}</span>
-                  <span>↔</span>
+                  <span><ArrowIcon direction="both" /></span>
                 </div>
 
               </section>
@@ -1056,7 +1108,7 @@ function getImageDescription(project, index) {
             onClick={() => moveProject(-1)}
             aria-label={isEN ? "Previous project" : "Önceki proje"}
           >
-            ←
+             <ArrowIcon direction="left" />
             <span className="work-project-arrow-label">
               {isEN ? "PROJECT" : "PROJE"}{" "}
               {String(selectedProjectIndex).padStart(2, "0")}
@@ -1069,7 +1121,7 @@ function getImageDescription(project, index) {
           onClick={() => moveProject(1)}
           aria-label={isEN ? "Next project" : "Sonraki proje"}
         >
-          →
+                     <ArrowIcon direction="right" />
           <span className="work-project-arrow-label">
             {isEN ? "PROJECT" : "PROJE"}{" "}
             {String(
@@ -1133,7 +1185,7 @@ function getImageDescription(project, index) {
       }}
     >
       {labels.details}
-      <span>↗</span>
+      <span><ArrowIcon direction="up"/></span>
     </button>
 
   </motion.div>
@@ -1224,7 +1276,7 @@ function getImageDescription(project, index) {
                           )
                         }
                       >
-                        ←
+                         <ArrowIcon direction="left" />
                       </button>
 
                       <span>
@@ -1239,7 +1291,7 @@ function getImageDescription(project, index) {
                           )
                         }
                       >
-                        →
+                       <ArrowIcon direction="right" />
                       </button>
                     </div>
 
@@ -1266,7 +1318,7 @@ function getImageDescription(project, index) {
                 setActivePage("home");
                 }}
             >
-                ← {labels.backHome}
+                 <ArrowIcon direction="left" /> {labels.backHome}
             </button>
         </div>
 

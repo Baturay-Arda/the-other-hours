@@ -2,6 +2,56 @@
 import { motion } from "motion/react";
 import "../styles/Contact.css";
 
+function ArrowIcon({ direction = "right" }) {
+  const rotations = {
+    right: 0,
+    down: 90,
+    left: 180,
+    up: -90,
+  };
+
+  if (direction === "both") {
+    return (
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M5 12H19M5 12L10 7M5 12L10 17M19 12L14 7M19 12L14 17"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{
+        transform: `rotate(${rotations[direction]}deg)`,
+      }}
+    >
+      <path
+        d="M5 12H19M12 5L19 12L12 19"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 const contactLinks = [
   {
     name: "GMAIL",
@@ -104,7 +154,7 @@ export default function Contact({ onClose }) {
                   {link.detail}
                 </span>
 
-                ↗
+                <ArrowIcon direction="right" />
               </a>
             ))}
           </div>

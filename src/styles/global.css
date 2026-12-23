@@ -1942,3 +1942,67 @@ button {
     justify-self: end;
   }
 }
+
+/* MOBILE VIDEO AUTOPLAY FALLBACK */
+
+.background-home.video-fallback::before {
+  opacity: 1;
+}
+
+.background-home.video-fallback .home-video {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   UNIVERSAL ARROW ICONS
+========================================= */
+
+.arrow-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.12em;
+  color: currentColor;
+}
+
+/* LANGUAGE BUTTON */
+
+.language-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.language-button .arrow-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* BUTTON ARROWS */
+
+.main-button .arrow-icon,
+.project-brief-launch .arrow-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.more-button .arrow-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.service-arrow .arrow-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* FOOTER */
+
+.footer-contact-button .arrow-icon,
+.cv-contact-links .arrow-icon {
+  width: 14px;
+  height: 14px;
+}

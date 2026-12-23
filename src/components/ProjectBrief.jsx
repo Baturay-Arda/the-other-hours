@@ -17,6 +17,30 @@ const question = (id, en, tr, options = [], type = "single", placeholderEN = "",
   placeholderTR,
 });
 
+function ArrowIcon({ direction = "up-right", className = "" }) {
+  const paths = {
+    "up-right": "M7 17L17 7M7 7H17V17",
+    left: "M19 12H5M12 19L5 12L12 5",
+    down: "M12 5V19M5 12L12 19L19 12",
+    right: "M5 12H19M12 5L19 12L12 19",
+  };
+
+  return (
+    <svg
+      className={`arrow-icon ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={paths[direction]} />
+    </svg>
+  );
+}
+
 const services = {
   webDesign: {
     en: "WEB DESIGN",
@@ -343,7 +367,6 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
     saved: isEN ? "PREVIOUS BRIEFS" : "ÖNCEKİ PROJE ÖZETLERİ",
     noAnswer: isEN ? "Not specified" : "Belirtilmedi",
     copied: isEN ? "Your brief has been copied." : "Proje özetiniz kopyalandı.",
-    footer: isEN ? "THE OTHER HOURS. — PROJECT INQUIRY" : "THE OTHER HOURS. — PROJE BAŞVURUSU",
     required: isEN
     ? "Please select at least one option to continue."
     : "Devam etmek için en az bir seçenek işaretleyin.",
@@ -735,7 +758,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
               onClick={() => setLanguage(isEN ? "TR" : "EN")}
               type="button"
             >
-              {language} ↗
+              {language} <ArrowIcon />
             </button>
           </header>
 
@@ -768,7 +791,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                             0{index + 1}
                           </span>
                           <span>{isEN ? services[key].en : services[key].tr}</span>
-                          <span className="project-brief-service-arrow">↗</span>
+                          <span className="project-brief-service-arrow"><ArrowIcon /></span>
                         </button>
                       ))}
                     </div>
@@ -1006,7 +1029,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                             className="project-brief-back"
                             onClick={goBack}
                         >
-                            ← {copy.back}
+                            <ArrowIcon direction="left"/> {copy.back}
                         </button>
 
                         <button
@@ -1015,7 +1038,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                             onClick={handleNext}
                         >
                             {copy.next}
-                            <span>↗</span>
+                            <span><ArrowIcon /></span>
                         </button>
                         </div>
                   </motion.section>
@@ -1065,7 +1088,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                         </small>
                         </span>
 
-                        <span className="project-brief-finish-arrow">↗</span>
+                        <span className="project-brief-finish-arrow"><ArrowIcon /></span>
                     </button>
 
                     <button
@@ -1089,7 +1112,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                         </small>
                         </span>
 
-                        <span className="project-brief-finish-arrow">↗</span>
+                        <span className="project-brief-finish-arrow"><ArrowIcon /></span>
                     </button>
                     </div>
 
@@ -1099,7 +1122,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                         className="project-brief-back"
                         onClick={goBack}
                     >
-                        ← {copy.back}
+                        <ArrowIcon direction="left"/> {copy.back}
                     </button>
                     </div>
                 </motion.section>
@@ -1145,7 +1168,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                         className="project-brief-back"
                         onClick={goBack}
                       >
-                        ← {copy.back}
+                        <ArrowIcon direction="left"/> {copy.back}
                       </button>
 
                       <button
@@ -1154,7 +1177,7 @@ function ProjectBrief({ isOpen, onClose, language, setLanguage }) {
                         onClick={sendBrief}
                       >
                         {copy.send}
-                        <span>↗</span>
+                        <span><ArrowIcon /></span>
                       </button>
                     </div>
 

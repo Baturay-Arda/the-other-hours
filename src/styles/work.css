@@ -1110,3 +1110,15 @@
   background: rgba(255, 255, 255, 0.06);
   transform: none;
 }
+
+/* CONSISTENT ARROW RENDERING */
+
+.work-arrow,
+.work-image-navigation button,
+.work-project-arrow,
+.work-card-overlay span:last-child,
+.work-carousel-footer span:last-child {
+  font-family: Arial, Helvetica, sans-serif;
+  font-variant-emoji: text;
+  color: #fff;
+}

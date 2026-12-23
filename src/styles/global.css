@@ -307,17 +307,15 @@ button {
 /* FOOTER */
 
 .footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
   width: 100%;
-  padding: 25px 6%;
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  letter-spacing: 1px;
-  opacity: 0.75;
-  z-index: 10;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  padding: 18px 6%;
+  gap: 12px;
 }
 
 /* MOBILE */
@@ -1860,19 +1858,26 @@ button {
 }
 
 
+
 /* =========================================
    THE OTHER HOURS — FOOTER REDESIGN
 ========================================= */
 
 .footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  min-height: 52px;
   padding: 18px 6%;
 
-  min-height: 40px;
-
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 25px;
+
+  gap: 15px;
 
   background: linear-gradient(
     90deg,
@@ -1895,21 +1900,53 @@ button {
   box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.12);
 }
 
-/* FOOTER TEXTS */
+.footer > span:first-child {
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+}
 
-.footer > span {
-  opacity: 0.85;
+.footer-contact-button {
+  justify-self: center;
+  white-space: nowrap;
+}
+
+.footer > span:last-child {
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* MOBILE FOOTER */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .footer {
-    min-height: 30px;
-    padding: 19px 5%;
+    grid-template-columns: 1fr auto 1fr;
+    padding: 16px 3%;
+    gap: 4px;
+    font-size: clamp(6px, 1.8vw, 9px);
+    letter-spacing: 0.2px;
+  }
 
-    gap: 12px;
-    font-size: 9px;
-    letter-spacing: 0.8px;
+  .footer > span:first-child {
+    justify-self: start;
+  }
+
+  .footer-contact-button {
+    justify-self: center;
+    font-size: inherit;
+  }
+
+  .footer > span:last-child {
+    justify-self: end;
+  }
+}
+
+
+/* MOBILE — DISABLE BACKGROUND VIDEO */
+
+@media (max-width: 600px) {
+  .home-video {
+    display: none !important;
   }
 }
